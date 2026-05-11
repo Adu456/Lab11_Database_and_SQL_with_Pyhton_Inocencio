@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Profile Page</h2>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <p>{{ messages[0] }}</p>
+  {% endif %}
+{% endwith %}
+
+{% if user %}
+    <h3>{{ user[2] }}</h3>
+
+    <img src="{{ url_for('static', filename='uploads/' + user[3]) }}"
+         width="150">
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="text" name="display_name" placeholder="Display Name">
+        <input type="file" name="image">
+        <button type="submit">Update</button>
+    </form>
+{% endif %}
+
+</body>
+</html>
